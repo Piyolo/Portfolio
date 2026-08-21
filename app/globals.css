@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  scroll-behavior: smooth;
+}
+
+html {
+  background-color: #0A0C0A;
+}
+
+body {
+  background-color: #0A0C0A;
+  color: #D9F2DA;
+}
+
+::selection {
+  background-color: #39FF88;
+  color: #0A0C0A;
+}
+
+/* Terminal window chrome -- the site's signature motif. Every panel (hero,
+   cards, forms) is framed like an open terminal window: title bar with
+   traffic-light dots + a filename, body below. */
+.term-window {
+  position: relative;
+  border: 1px solid #213021;
+  background-color: #0F130F;
+}
+.term-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid #213021;
+  background-color: #151B15;
+}
+.term-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
