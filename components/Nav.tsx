@@ -18,7 +18,7 @@ export default function Nav() {
       transition={{ duration: 0.5, ease: "easeOut" }}
       className="fixed top-0 left-0 right-0 z-50 border-b border-line bg-bg/90 backdrop-blur-md"
     >
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3">
         <a href="#top" className="font-mono text-sm text-mint">
           ~/piolo<span className="animate-blink">_</span>
         </a>

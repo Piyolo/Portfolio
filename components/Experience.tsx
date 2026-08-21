@@ -5,7 +5,7 @@ import Eyebrow from "./Eyebrow";
 export default function Experience() {
   return (
     <section id="experience" className="border-t border-line bg-surface/40">
-      <div className="mx-auto max-w-6xl px-6 py-24">
+      <div className="mx-auto max-w-7xl px-6 py-24 lg:px-12">
         <Reveal>
           <Eyebrow label="Experience" title="Where I've put this to work." />
         </Reveal>

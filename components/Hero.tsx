@@ -16,7 +16,7 @@ export default function Hero() {
 
   return (
     <section id="top" className="relative flex min-h-screen flex-col justify-center px-6 pt-24 pb-16">
-      <div className="mx-auto w-full max-w-6xl">
+      <div className="mx-auto w-full max-w-7xl">
         <div className="term-window">
           <div className="term-titlebar">
             <span className="term-dot bg-[#FF5F56]" />

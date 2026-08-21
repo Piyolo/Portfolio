@@ -5,7 +5,7 @@ import Eyebrow from "./Eyebrow";
 
 export default function About() {
   return (
-    <section id="about" className="mx-auto max-w-6xl px-6 py-24">
+    <section id="about" className="mx-auto max-w-7xl px-6 py-24 lg:px-12">
       <Reveal>
         <Eyebrow label="About" title="Building things people actually rely on." />
       </Reveal>
@@ -31,7 +31,7 @@ export default function About() {
               <span className="ml-2 font-mono text-[11px] text-muted">profile.jpg</span>
             </div>
             <div className="p-4">
-              <div className="relative aspect-square w-full overflow-hidden border border-line">
+              <div className="group relative aspect-square w-full overflow-hidden border border-line">
                 <Image
                   src={profile.photo}
                   alt={profile.name}
@@ -40,7 +40,15 @@ export default function About() {
                   className="object-cover grayscale contrast-125"
                   style={{ mixBlendMode: "luminosity" }}
                 />
-                <div className="absolute inset-0 bg-mint/10" />
+                <Image
+                  src="/profile-masked.jpg"
+                  alt={`${profile.name}, masked`}
+                  fill
+                  sizes="320px"
+                  className="object-cover grayscale contrast-125 opacity-0 transition-opacity duration-700 ease-in-out group-hover:opacity-100"
+                  style={{ mixBlendMode: "luminosity" }}
+                />
+                <div className="absolute inset-0 bg-mint/10 pointer-events-none" />
               </div>
               <dl className="mt-4 space-y-3 font-mono text-xs">
                 <div>

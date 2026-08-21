@@ -10,7 +10,7 @@ import Eyebrow from "./Eyebrow";
 export default function Skills() {
   return (
     <section id="skills" className="border-t border-line bg-surface/40">
-      <div className="mx-auto max-w-6xl px-6 py-24">
+      <div className="mx-auto max-w-7xl px-6 py-24 lg:px-12">
         <Reveal>
           <Eyebrow label="Skills" title="The stack I reach for." />
         </Reveal>
