@@ -45,7 +45,7 @@ export default function About() {
                   alt={`${profile.name}, masked`}
                   fill
                   sizes="320px"
-                  className="object-cover grayscale contrast-125 opacity-0 transition-opacity duration-700 ease-in-out group-hover:opacity-100"
+                  className="object-cover grayscale contrast-125 opacity-0 transition-opacity duration-[2500ms] ease-in-out group-hover:opacity-100"
                   style={{ mixBlendMode: "luminosity" }}
                 />
                 <div className="absolute inset-0 bg-mint/10 pointer-events-none" />
