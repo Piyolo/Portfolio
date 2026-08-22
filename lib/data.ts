@@ -5,7 +5,7 @@ export const profile = {
   role: "Software Engineer — Mobile · ML · Full-Stack",
   location: "Ibajay, Aklan, Philippines",
   email: "piolovenusmangilog@gmail.com",
-  phone: "0956 638 8760",
+  phone: "+639566388760",
   linkedin: "https://linkedin.com/in/piolo-mangilog",
   github: "https://github.com/Piyolo",
   summary:
