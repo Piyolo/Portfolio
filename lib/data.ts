@@ -59,7 +59,7 @@ export type Project = {
   title: string;
   tagline: string;
   period: string;
-  status: "Deployed" | "Prototype" | "Recognized";
+  status: "Deployed" | "Prototype" | "Recognized" | "In Progress";
   stack: string[];
   bullets: string[];
   featured?: boolean;
@@ -78,6 +78,22 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "ibajay-delivery",
+    title: "IbajayDelivery — Ibajay Eats",
+    tagline:
+      "A local food delivery platform for Ibajay, Aklan — customer ordering, vendor management, and an admin dashboard, end to end.",
+    period: "Aug 2026 — Present",
+    status: "In Progress",
+    stack: ["Flutter", "FastAPI", "React", "TypeScript", "Three.js"],
+    bullets: [
+      "Building a full delivery ecosystem: a Flutter customer app for browsing and ordering, a Flutter vendor app for managing stores and orders, and an admin dashboard.",
+      "Designed the FastAPI backend powering auth, menus, and order flow across all three clients.",
+      "Shipped a scroll-reactive 3D marketing site (React Three Fiber + Framer Motion) showcasing both apps at ibajayeats.linkpc.net.",
+    ],
+    featured: true,
+    githubUrl: "https://github.com/Piyolo/ibajay-delivery",
+  },
+  {
     slug: "blindspot",
     title: "BlindSpot",
     tagline:
@@ -93,10 +109,8 @@ export const projects: Project[] = [
     featured: true,
     // TODO: paste your BlindSpot GitHub repo URL here
     githubUrl: "",
-    // TODO: paste the GitHub Release asset URL once uploaded (see README —
-    // 600MB is too large to bundle in the repo/Vercel deploy, so this should
-    // NOT point at /public/downloads).
-    demo: { label: "Download APK", url: "" },
+    // TODO: paste the GitHub Release asset URL once uploaded (600MB is too
+    //  large to bundle in the repo/Vercel deploy — do NOT point at /public/downloads).
     demoNote: "Offline build — voice/TTS commands aren't available in this version. ~600MB download.",
   },
   {

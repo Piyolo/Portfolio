@@ -7,6 +7,7 @@ import Reveal from "./Reveal";
 
 const statusBadge: Record<Project["status"], string> = {
   Deployed: "bg-gold text-ink",
+  "In Progress": "border border-pink text-pink",
   Prototype: "border border-line text-paper/80",
   Recognized: "border border-line text-paper/80",
 };
