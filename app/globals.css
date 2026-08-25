@@ -7,64 +7,64 @@
 }
 
 html {
-  background-color: #05060E;
+  background-color: #0b0b0f;
 }
 
 body {
-  background-color: transparent;
-  color: #EAECF5;
+  background-color: #0b0b0f;
+  color: #f6f5f2;
   overflow-x: hidden;
+  font-feature-settings: "ss01";
 }
 
 ::selection {
-  background-color: rgba(34, 211, 238, 0.35);
-  color: #fff;
+  background-color: #ffd84d;
+  color: #0b0b0f;
 }
 
-/* Glass panel — the site's signature surface. */
-.glass {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+/* Highlighter-marker emphasis — signature of the reference design */
+.mark-gold {
+  position: relative;
+  display: inline-block;
+  z-index: 0;
+}
+.mark-gold::before {
+  content: "";
+  position: absolute;
+  inset: 0.08em -0.12em 0.02em -0.12em;
+  background: #ffd84d;
+  z-index: -1;
+  transform: skew(-8deg) rotate(-0.6deg);
+  border-radius: 3px;
+}
+.mark-pink {
+  position: relative;
+  display: inline-block;
+  z-index: 0;
+}
+.mark-pink::before {
+  content: "";
+  position: absolute;
+  inset: 0.08em -0.12em 0.02em -0.12em;
+  background: rgba(233, 58, 125, 0.85);
+  z-index: -1;
+  transform: skew(-8deg) rotate(-0.6deg);
+  border-radius: 3px;
 }
 
-.glass-hover {
-  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
-}
-.glass-hover:hover {
-  border-color: rgba(34, 211, 238, 0.4);
-  transform: translateY(-4px);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5), 0 0 24px rgba(34, 211, 238, 0.08);
-}
-
-/* Gradient headline text */
-.text-gradient {
-  background-image: linear-gradient(90deg, #22D3EE 0%, #A78BFA 50%, #F472B6 100%);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: shimmer 6s linear infinite;
-}
-@keyframes shimmer {
-  0% { background-position: -200% center; }
-  100% { background-position: 200% center; }
-}
-
-/* Thin custom scrollbar */
+/* Thin scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #05060E;
+  background: #0b0b0f;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.12);
+  background: #2a2c36;
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(34, 211, 238, 0.4);
+  background: #e93a7d;
 }
 
 @media (prefers-reduced-motion: reduce) {

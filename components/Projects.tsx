@@ -4,16 +4,18 @@ import Eyebrow from "./Eyebrow";
 
 export default function Projects() {
   return (
-    <section id="work" className="relative mx-auto max-w-7xl px-6 py-28 lg:px-12">
-      <Eyebrow
-        label="Work"
-        title="Systems I've designed, built,"
-        accent="and shipped."
-      />
-      <div className="grid gap-7 md:grid-cols-2">
-        {projects.map((p) => (
-          <ProjectCard key={p.slug} project={p} index={0} />
-        ))}
+    <section id="work" className="bg-ink px-6 py-28 lg:px-10">
+      <div className="mx-auto max-w-7xl">
+        <Eyebrow
+          label="Selected work"
+          title="Systems I've designed, built, and shipped."
+          mark="shipped."
+        />
+        <div className="grid gap-6 md:grid-cols-2">
+          {projects.map((p) => (
+            <ProjectCard key={p.slug} project={p} />
+          ))}
+        </div>
       </div>
     </section>
   );

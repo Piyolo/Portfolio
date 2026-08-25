@@ -1,73 +1,83 @@
-import Image from "next/image";
 import { profile, education } from "@/lib/data";
 import Reveal from "./Reveal";
 import Eyebrow from "./Eyebrow";
-import { MapPin, GraduationCap, Target, Mail } from "lucide-react";
+import { GraduationCap, Target, MapPin, Mail, Check } from "lucide-react";
 
 const facts = [
-  { icon: MapPin, label: "location", value: profile.location },
-  { icon: GraduationCap, label: "education", value: `${education.degree} — ${education.honor}` },
-  { icon: Target, label: "focus", value: "Mobile · ML/CV · Full-Stack" },
-  { icon: Mail, label: "contact", value: profile.email },
+  { icon: MapPin, label: "Based in", value: profile.location },
+  { icon: GraduationCap, label: "Education", value: `${education.degree} — ${education.honor}` },
+  { icon: Target, label: "Focus", value: "Mobile · ML/CV · Full-Stack" },
+  { icon: Mail, label: "Contact", value: profile.email },
 ];
 
 export default function About() {
   return (
-    <section id="about" className="relative mx-auto max-w-7xl px-6 py-28 lg:px-12">
-      <Reveal>
-        <Eyebrow
-          label="About"
-          title="Building things people"
-          accent="actually rely on."
-        />
-      </Reveal>
+    <section id="about" className="bg-paper px-6 py-28 text-ink lg:px-10">
+      <div className="mx-auto max-w-7xl">
+        <Reveal>
+          <Eyebrow
+            label="About me"
+            title="Software that earns its keep."
+            mark="earns its keep."
+            dark
+          />
+        </Reveal>
 
-      <div className="grid items-start gap-10 md:grid-cols-5">
-        <div className="md:col-span-3 space-y-6">
-          <Reveal delay={0.05}>
-            <p className="text-lg leading-relaxed text-ink/90">{profile.summary}</p>
-          </Reveal>
-          <Reveal delay={0.12}>
-            <p className="leading-relaxed text-muted">
-              My work sits at the intersection of hardware, on-device machine
-              learning, and practical software — an object detection app for
-              visually impaired users, a soil monitor for farmers, a procurement
-              system for a government office. I care about tools that hold up
-              outside a demo: offline-first, fast on weak hardware, and usable
-              by people who didn&apos;t ask to think about the tech underneath.
-            </p>
-          </Reveal>
+        <div className="grid gap-14 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <Reveal delay={0.05}>
+              <p className="text-xl leading-relaxed text-ink/85">
+                {profile.summary}
+              </p>
+            </Reveal>
+            <Reveal delay={0.12}>
+              <p className="mt-6 leading-relaxed text-slate2">
+                My work sits at the intersection of hardware, on-device machine
+                learning, and practical software — an object detection app for
+                visually impaired users, a soil monitor for farmers, a
+                procurement system for a government office. I care about tools
+                that hold up outside a demo: offline-first, fast on weak
+                hardware, and usable by people who didn&apos;t ask to think
+                about the tech underneath.
+              </p>
+            </Reveal>
 
-          <Reveal delay={0.2}>
-            <dl className="mt-4 grid gap-4 sm:grid-cols-2">
-              {facts.map((f) => (
-                <div key={f.label} className="glass glass-hover rounded-2xl p-5">
-                  <dt className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.25em] text-cyan mb-2">
-                    <f.icon size={13} /> {f.label}
-                  </dt>
-                  <dd className="text-sm leading-snug text-ink/90 break-words">{f.value}</dd>
-                </div>
-              ))}
-            </dl>
+            <Reveal delay={0.18}>
+              <dl className="mt-10 grid gap-px border border-line-dark bg-line-dark sm:grid-cols-2">
+                {facts.map((f) => (
+                  <div key={f.label} className="bg-paper p-5">
+                    <dt className="mb-1.5 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.25em] text-pink">
+                      <f.icon size={13} /> {f.label}
+                    </dt>
+                    <dd className="text-sm font-medium leading-snug">{f.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </Reveal>
+          </div>
+
+          <Reveal delay={0.15} className="lg:col-span-5">
+            <div className="border-l-4 border-gold bg-ink p-8 text-paper">
+              <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-gold mb-5">
+                Dean&apos;s lister
+              </p>
+              <ul className="space-y-3.5">
+                {education.deansList.map((d) => (
+                  <li key={d} className="flex items-center gap-3 text-sm">
+                    <Check size={15} className="shrink-0 text-gold" />
+                    <span className="text-paper/85">Dean&apos;s List — {d}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-8 border-t border-line pt-6">
+                <p className="text-sm font-semibold text-chalk">{education.degree}</p>
+                <p className="mt-1 text-xs text-paper/60">
+                  {education.school} · {education.period}
+                </p>
+              </div>
+            </div>
           </Reveal>
         </div>
-
-        <Reveal delay={0.15} parallax={40} className="md:col-span-2">
-          <div className="group relative mx-auto max-w-xs md:max-w-none">
-            <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-cyan/30 via-violet/20 to-pink/30 opacity-60 blur-2xl animate-pulseGlow" />
-            <div className="relative overflow-hidden rounded-[1.75rem] glass p-2">
-              <Image
-                src={profile.photo}
-                alt={profile.name}
-                width={480}
-                height={480}
-                sizes="(max-width: 768px) 320px, 480px"
-                className="w-full rounded-[1.4rem] object-cover aspect-square transition-transform duration-700 group-hover:scale-[1.03]"
-                priority
-              />
-            </div>
-          </div>
-        </Reveal>
       </div>
     </section>
   );
