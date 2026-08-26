@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
 import { profile, education } from "@/lib/data";
 import { ArrowUpRight, Star, MapPin } from "lucide-react";
@@ -19,23 +20,41 @@ const fadeUp = {
 };
 
 export default function Hero() {
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const ringY = useTransform(scrollYProgress, [0, 1], [0, -140]);
+  const ringRotate = useTransform(scrollYProgress, [0, 1], [0, 120]);
+  const glowY = useTransform(scrollYProgress, [0, 1], [0, 110]);
+  const photoY = useTransform(scrollYProgress, [0, 1], [0, 60]);
+  const copyY = useTransform(scrollYProgress, [0, 1], [0, -70]);
+  const copyOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0.15]);
+  const headScale = useTransform(scrollYProgress, [0, 1], [1, 0.9]);
+
   return (
     <section
+      ref={ref}
       id="top"
-      className="relative overflow-hidden bg-gradient-to-b from-ink via-[#17101d] to-[#2a1030] px-6 pb-28 pt-36 lg:px-10 lg:pt-44"
+      className="relative overflow-hidden bg-transparent px-6 pb-28 pt-36 lg:px-10 lg:pt-44"
     >
       {/* abstract accent shape, like the reference's corner loop */}
-      <div
+      <motion.div
         aria-hidden="true"
+        style={{ y: ringY, rotate: ringRotate }}
         className="pointer-events-none absolute -right-32 top-16 hidden h-[420px] w-[420px] rounded-full border-[56px] border-gold/90 opacity-90 lg:block"
       />
-      <div
+      <motion.div
         aria-hidden="true"
+        style={{ y: glowY }}
         className="pointer-events-none absolute -right-40 top-40 h-72 w-72 rounded-full bg-pink/25 blur-3xl lg:block"
+      />
+      <motion.div
+        aria-hidden="true"
+        style={{ y: ringY }}
+        className="pointer-events-none absolute -left-24 bottom-10 hidden h-56 w-56 rounded-full border-[28px] border-pink/30 blur-[2px] lg:block"
       />
 
       <div className="relative mx-auto max-w-7xl">
-        <div className="grid items-center gap-14 lg:grid-cols-12">
+        <motion.div style={{ y: copyY, opacity: copyOpacity }} className="grid items-center gap-14 lg:grid-cols-12">
           <div className="lg:col-span-8">
             <motion.p
               variants={fadeUp}
@@ -48,19 +67,21 @@ export default function Hero() {
               Open to software engineering roles
             </motion.p>
 
-            <motion.h1
-              variants={fadeUp}
-              initial="hidden"
-              animate="show"
-              custom={1}
-              className="max-w-3xl text-5xl font-extrabold leading-[1.05] tracking-tight text-chalk sm:text-6xl lg:text-7xl"
-            >
-              Real systems.
-              <br />
-              <span className="mark-gold">Real users.</span>
-              <br />
-              Built to last.
-            </motion.h1>
+            <motion.div style={{ scale: headScale }}>
+              <motion.h1
+                variants={fadeUp}
+                initial="hidden"
+                animate="show"
+                custom={1}
+                className="max-w-3xl text-5xl font-extrabold leading-[1.05] tracking-tight text-chalk sm:text-6xl lg:text-7xl"
+              >
+                Real systems.
+                <br />
+                <span className="mark-gold">Real users.</span>
+                <br />
+                Built to last.
+              </motion.h1>
+            </motion.div>
 
             <motion.p
               variants={fadeUp}
@@ -133,10 +154,16 @@ export default function Hero() {
             initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.35, ease: [0.22, 0.61, 0.36, 1] }}
+            style={{ y: photoY }}
             className="lg:col-span-4"
           >
             <div className="relative mx-auto max-w-xs lg:max-w-none">
-              <div className="absolute -inset-3 rotate-3 border-2 border-gold/60" />
+              <motion.div
+                aria-hidden="true"
+                className="absolute -inset-3 rotate-3 border-2 border-gold/60"
+                whileHover={{ rotate: -2, scale: 1.03 }}
+                transition={{ type: "spring", stiffness: 160, damping: 16 }}
+              />
               <Image
                 src={profile.photo}
                 alt={profile.name}
@@ -144,11 +171,11 @@ export default function Hero() {
                 height={520}
                 priority
                 sizes="(max-width: 1024px) 320px, 520px"
-                className="aspect-square w-full object-cover grayscale contrast-110"
+                className="aspect-square w-full object-cover grayscale contrast-110 transition-[filter] duration-500 hover:grayscale-0"
               />
             </div>
           </motion.div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

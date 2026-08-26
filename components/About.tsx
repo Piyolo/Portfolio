@@ -33,11 +33,11 @@ export default function About() {
             <Reveal delay={0.12}>
               <p className="mt-6 leading-relaxed text-slate2">
                 My work sits at the intersection of hardware, on-device machine
-                learning, and practical software — an object detection app for
-                visually impaired users, a soil monitor for farmers, a
-                procurement system for a government office. I care about tools
-                that hold up outside a demo: offline-first, fast on weak
-                hardware, and usable by people who didn&apos;t ask to think
+                learning, and practical software — a food delivery platform for
+                my hometown, an object detection app for visually impaired
+                users, a procurement system for a government office. I care
+                about tools that hold up outside a demo: offline-first, fast on
+                weak hardware, and usable by people who didn&apos;t ask to think
                 about the tech underneath.
               </p>
             </Reveal>

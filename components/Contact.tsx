@@ -44,7 +44,7 @@ export default function Contact() {
   ];
 
   return (
-    <section id="contact" className="bg-ink px-6 py-28 lg:px-10">
+    <section id="contact" className="relative bg-ink/75 px-6 py-28 lg:px-10">
       <div className="mx-auto max-w-7xl">
         <Reveal>
           <Eyebrow

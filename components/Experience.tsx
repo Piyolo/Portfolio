@@ -7,7 +7,7 @@ export default function Experience() {
   return (
     <section id="experience" className="bg-paper px-6 py-28 text-ink lg:px-10">
       <div className="mx-auto max-w-7xl">
-        <Reveal>
+        <Reveal flip>
           <Eyebrow
             label="Experience"
             title="Where I've put this to work."

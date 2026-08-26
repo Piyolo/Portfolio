@@ -9,18 +9,18 @@ export const profile = {
   linkedin: "https://linkedin.com/in/piolo-mangilog",
   github: "https://github.com/Piyolo",
   summary:
-    "Aspiring software engineer and Cum Laude BS Information Technology student with hands-on experience across full-stack development, mobile applications, backend systems, and AI-powered tools. I've shipped enterprise management systems, Android apps, and machine-learning-based assistive technology — from procurement workflows used by a government office to an object-detection app built for visually impaired users.",
+    "Software engineer and Cum Laude BS Information Technology graduate building real systems end to end — most recently IbajayEats, a food delivery marketplace for my hometown (website, two mobile apps, and a real-time API in one month). I've shipped enterprise tools used by a government office, Android apps, and machine-learning-based assistive technology.",
   stats: [
-    { label: "Shipped systems", value: "5" },
+    { label: "Shipped systems", value: "6" },
     { label: "Standing", value: "Cum Laude" },
-    { label: "Latest role", value: "DOST Intern" },
+    { label: "Latest build", value: "IbajayEats" },
   ],
 };
 
 export const skills = [
   {
     category: "Languages",
-    items: ["Java", "Kotlin", "Python", "C#", "PHP", "JavaScript", "HTML5", "CSS3", "XML", "Dart", "Visual Basic"],
+    items: ["Java", "Kotlin", "Python", "C#", "PHP", "JavaScript", "TypeScript", "Dart", "HTML5", "CSS3"],
   },
   {
     category: "Mobile",
@@ -28,19 +28,29 @@ export const skills = [
   },
   {
     category: "Web & Backend",
-    items: ["FastAPI", "MySQL", "REST API design", "Bearer token auth"],
+    items: ["React", "Tailwind CSS", "FastAPI", "SQLAlchemy", "PostgreSQL", "MySQL", "REST API design", "JWT auth", "WebSockets"],
   },
   {
     category: "ML & Computer Vision",
     items: ["TensorFlow Lite", "YOLO", "MediaPipe", "On-device inference"],
   },
   {
-    category: "Tools",
-    items: ["Android Studio", "Git", "GitHub", "VS Code", "Visual Studio", "Anaconda"],
+    category: "Tools & Platforms",
+    items: ["Docker", "Git", "GitHub", "Android Studio", "VS Code", "Visual Studio", "Anaconda"],
   },
 ];
 
 export const experience = [
+  {
+    role: "Full Stack Developer",
+    org: "IbajayEats — self-initiated platform, open sourced",
+    period: "Jul 2026 — Aug 2026",
+    bullets: [
+      "Shipped a complete food delivery marketplace in a one-month sprint: a React + TypeScript website, customer and vendor Flutter mobile apps, an admin console, and a FastAPI backend.",
+      "Built the API on FastAPI + async SQLAlchemy + PostgreSQL: JWT auth with email OTP, geolocation-based vendor discovery, order lifecycle management, and live GPS tracking and chat over WebSockets.",
+      "Dockerized the backend for deployment and open-sourced the entire platform at github.com/Piyolo/ibajay-delivery.",
+    ],
+  },
   {
     role: "Software Engineer Intern",
     org: "DOST Aklan — Provincial Science and Technology Office",
@@ -59,7 +69,7 @@ export type Project = {
   title: string;
   tagline: string;
   period: string;
-  status: "Deployed" | "Prototype" | "Recognized" | "In Progress";
+  status: "Deployed" | "Prototype" | "Recognized" | "In Progress" | "Live Beta";
   stack: string[];
   bullets: string[];
   featured?: boolean;
@@ -79,16 +89,16 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "ibajay-delivery",
-    title: "IbajayDelivery — Ibajay Eats",
+    title: "IbajayEats — Food Delivery Platform",
     tagline:
-      "A local food delivery platform for Ibajay, Aklan — customer ordering, vendor management, and an admin dashboard, end to end.",
-    period: "Aug 2026 — Present",
-    status: "In Progress",
-    stack: ["Flutter", "FastAPI", "React", "TypeScript", "Three.js"],
+      "A hometown food delivery marketplace for Ibajay, Aklan: marketing website, customer and vendor mobile apps, admin console, and a real-time API — built solo in one month.",
+    period: "Jul 2026 — Aug 2026",
+    status: "Live Beta",
+    stack: ["Flutter", "FastAPI", "PostgreSQL", "React", "TypeScript", "WebSockets"],
     bullets: [
-      "Building a full delivery ecosystem: a Flutter customer app for browsing and ordering, a Flutter vendor app for managing stores and orders, and an admin dashboard.",
-      "Designed the FastAPI backend powering auth, menus, and order flow across all three clients.",
-      "Shipped a scroll-reactive 3D marketing site (React Three Fiber + Framer Motion) showcasing both apps at ibajayeats.linkpc.net.",
+      "Shipped end-to-end in a one-month sprint: React + TypeScript website, two Flutter mobile apps (customer ordering, vendor store & menu management), and an admin console.",
+      "FastAPI + async SQLAlchemy + PostgreSQL API: JWT auth with email OTP, geolocation-based vendor discovery, order lifecycle, live GPS tracking and chat over WebSockets.",
+      "Image uploads via Cloudinary-backed storage, Dockerized deploys, and the full platform open sourced.",
     ],
     featured: true,
     githubUrl: "https://github.com/Piyolo/ibajay-delivery",
@@ -109,24 +119,9 @@ export const projects: Project[] = [
     featured: true,
     // TODO: paste your BlindSpot GitHub repo URL here
     githubUrl: "",
-    // TODO: paste the GitHub Release asset URL once uploaded (600MB is too
-    //  large to bundle in the repo/Vercel deploy — do NOT point at /public/downloads).
+    // Demo APK hosted on Google Drive (~600MB, too large for the repo/deploy)
+    demo: { label: "Download demo app", url: "https://drive.google.com/file/d/15uD4xvLJFZASyTKtmwDTW_psBQZEeYvk/view?usp=drive_link" },
     demoNote: "Offline build — voice/TTS commands aren't available in this version. ~600MB download.",
-  },
-  {
-    slug: "terrafarm",
-    title: "TerraFarm",
-    tagline:
-      "Offline, battery-powered soil and weather monitor built for smallholder farmers.",
-    period: "Dec 2024 — Apr 2025",
-    status: "Recognized",
-    stack: ["IoT", "Hardware", "Embedded Systems"],
-    bullets: [
-      "Co-developed a smart soil and weather monitoring device tracking moisture, temperature, and humidity.",
-      "Competed at AppCon, a national OTIS competition, and was recognized as a startup by the school's Technest Office.",
-    ],
-    featured: true,
-    unavailableNote: "Hardware project — analyst role, no public repository.",
   },
   {
     slug: "procurement",
@@ -153,7 +148,7 @@ export const projects: Project[] = [
       "Built a face-recognition-based Daily Time Record system for interns.",
       "Used real-time facial landmark detection to log attendance automatically and reduce manual entry.",
     ],
-    unavailableNote: "Work in progress — not yet public.",
+    githubUrl: "https://github.com/Piyolo/frs-dtr",
   },
   {
     slug: "iskolar",
@@ -166,7 +161,7 @@ export const projects: Project[] = [
       "Built the mobile frontend for a scholarship management app used by DOST Region VI scholars.",
       "Covered document submission, an event calendar, multi-step request forms, and inbox messaging.",
     ],
-    unavailableNote: "Built the frontend — now maintained by DOST's dev team.",
+    unavailableNote: "Frontend-only build — source managed by DOST's dev team.",
   },
   {
     slug: "school-voting-system",
@@ -182,9 +177,9 @@ export const projects: Project[] = [
       "Prevented double-voting with a unique DB constraint plus a row-locked transaction that re-checks vote status, closing the race condition between rapid duplicate submissions.",
       "Shipped CSRF protection, bcrypt password hashing, session-fixation prevention, and per-IP rate limiting on auth flows, then deployed to production on Render + Neon Postgres with a custom domain.",
     ],
-    // Live client project — test database only, so a public demo link is fine.
+    // Live client project deployed on Render.
     // Login requires a real student ID, so this mostly shows the public UI/results.
-    demo: { label: "Visit live site", url: "https://www.votingacc.linkpc.net" },
+    demo: { label: "Visit live site", url: "https://accvoting.onrender.com" },
     demoNote: "Public demo — you can browse the interface and live results, but logging in requires a real student ID.",
   },
 ];

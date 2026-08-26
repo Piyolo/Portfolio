@@ -53,10 +53,13 @@ export default function Reveal({
   children,
   delay = 0,
   className = "",
+  flip = false,
 }: {
   children: ReactNode;
   delay?: number;
   className?: string;
+  /** enter with a 3D rotateX flip (perspective tilt from below) */
+  flip?: boolean;
 }) {
   const { ref, visible } = useReveal<HTMLDivElement>();
   return (
@@ -65,8 +68,13 @@ export default function Reveal({
       className={className}
       style={{
         opacity: visible ? 1 : 0,
-        transform: visible ? "none" : "translateY(24px)",
-        transition: `opacity 0.65s cubic-bezier(0.22,0.61,0.36,1) ${delay}s, transform 0.65s cubic-bezier(0.22,0.61,0.36,1) ${delay}s`,
+        transform: visible
+          ? "none"
+          : flip
+            ? "perspective(1100px) rotateX(16deg) translateY(42px) scale(0.985)"
+            : "translateY(24px)",
+        transformOrigin: "center bottom",
+        transition: `opacity 0.7s cubic-bezier(0.22,0.61,0.36,1) ${delay}s, transform 0.7s cubic-bezier(0.22,0.61,0.36,1) ${delay}s`,
       }}
     >
       {children}

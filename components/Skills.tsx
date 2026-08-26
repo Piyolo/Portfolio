@@ -40,7 +40,7 @@ function SkillRow({
 
 export default function Skills() {
   return (
-    <section id="skills" className="bg-ink px-6 py-28 lg:px-10">
+    <section id="skills" className="relative bg-ink/75 px-6 py-28 lg:px-10">
       <div className="mx-auto max-w-7xl">
         <Eyebrow label="Skills" title="The stack I reach for." mark="reach for." />
         <div>
