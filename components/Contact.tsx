@@ -13,7 +13,6 @@ export default function Contact() {
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setStatus("sending");
     const form = e.currentTarget;
     const data = {
       name: (form.elements.namedItem("name") as HTMLInputElement).value,
@@ -22,13 +21,43 @@ export default function Contact() {
       company: (form.elements.namedItem("company") as HTMLInputElement).value,
     };
 
+    // Honeypot: bots that auto-fill every field get a fake success.
+    if (data.company) {
+      setStatus("sent");
+      form.reset();
+      return;
+    }
+
+    if (!data.name || !data.email || !data.message || !/^\S+@\S+\.\S+$/.test(data.email)) {
+      setStatus("error");
+      return;
+    }
+
+    setStatus("sending");
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-      if (!res.ok) throw new Error("Request failed");
+      const key = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+      if (key) {
+        // Static-friendly delivery via Web3Forms (no server required).
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: key,
+            name: data.name,
+            email: data.email,
+            message: data.message,
+            subject: `New portfolio message from ${data.name}`,
+            from_name: "Portfolio contact form",
+          }),
+        });
+        const json = await res.json();
+        if (!json.success) throw new Error("Delivery failed");
+      } else {
+        // No key configured — open the visitor's email client prefilled.
+        const subject = encodeURIComponent(`New portfolio message from ${data.name}`);
+        const body = encodeURIComponent(`${data.message}\n\n— ${data.name} <${data.email}>`);
+        window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+      }
       setStatus("sent");
       form.reset();
     } catch {
