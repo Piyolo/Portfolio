@@ -125,7 +125,7 @@ export default function Hero() {
         className="pointer-events-none absolute -right-10 bottom-32 hidden h-36 w-44 rounded-[55%_45%_40%_60%/45%_55%_45%_55%] bg-sky/10 lg:block"
       />
 
-      <div className="relative z-10 mx-auto max-w-4xl">
+      <div className="relative z-10 mx-auto max-w-4xl lg:pr-[18rem]">
         <motion.div style={{ y: copyY, opacity: copyOpacity }}>
           <motion.p
             variants={fadeUp}
@@ -146,19 +146,18 @@ export default function Hero() {
             animate="show"
             custom={1}
             style={{ scale: headScale }}
-            className="relative"
           >
             <CutoutHeadline
               lines={["REAL SYSTEMS.", "REAL USERS.", "BUILT TO LAST."]}
               circleLine={1}
               className="font-display text-[clamp(2.5rem,7vw,4.5rem)] leading-[1.16] tracking-tight text-ink"
             />
-            {/* receipt of interest — scrap pinned to the right of the headline */}
+            {/* receipt of interest — scrap pinned right of the headline, outside the text flow */}
             <motion.div
               initial={{ opacity: 0, x: 40 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.7, delay: 1.2 }}
-              className="absolute right-0 top-0 lg:right-[-4.5rem] lg:top-4 w-64 sm:w-72 rotate-[2.5deg] z-20"
+              className="absolute right-0 top-0 lg:top-4 w-64 sm:w-72 rotate-[2.5deg] z-20"
             >
               <Receipt />
             </motion.div>
