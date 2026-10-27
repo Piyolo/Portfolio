@@ -1,0 +1,15 @@
+node_modules
+.next
+.next-dev
+out
+.env.local
+.env
+*.log
+.DS_Store
+
+tsconfig.tsbuildinfo
+
+manifests/verify
+
+# capture scratch — finalized webms are renamed out of it
+public/showcase/personal/.tmp/

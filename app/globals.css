@@ -1,0 +1,441 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------- theme: paper stock ---------------- */
+/* Light is the default; a no-flash inline script in the root layout sets
+   data-theme="dark" on <html> before first paint. Every Tailwind neutral
+   token reads these variables, so the whole scrapbook re-inks at once. */
+:root {
+  color-scheme: light;
+  --c-ink: 33 29 25;
+  --c-coal: 43 37 33;
+  --c-paper: 247 241 229;
+  --c-kraft: 234 224 204;
+  --c-chalk: 255 253 247;
+  --c-smoke: 110 101 90;
+  --c-slate2: 87 80 74;
+  --c-coral-ink: 190 62 25;
+  --c-teal: 14 124 123;
+  --c-line: 33 29 25 / 0.14;
+  --c-line-dark: 33 29 25 / 0.1;
+  --c-shadow: 33 29 25;
+  --c-shadow-a: 0.22;
+  --c-shadow-hard: 0.85;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  /* warm ink reads cream; surfaces ladder up from the near-black page */
+  --c-ink: 242 234 219;
+  --c-coal: 40 33 26;
+  --c-paper: 24 20 16;
+  --c-kraft: 34 28 22;
+  --c-chalk: 50 42 34;
+  --c-smoke: 166 155 141;
+  --c-slate2: 150 140 128;
+  --c-coral-ink: 255 128 92;
+  /* teal lifts so small teal lettering keeps AA contrast on the dark page */
+  --c-teal: 23 163 152;
+  --c-line: 242 234 219 / 0.16;
+  --c-line-dark: 242 234 219 / 0.12;
+  --c-shadow: 0 0 0;
+  --c-shadow-a: 0.5;
+  --c-shadow-hard: 0.75;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+html {
+  background-color: rgb(var(--c-paper));
+  /* Non-static root so framer-motion's scroll-offset measurement (useScroll
+     targets) finds a positioned container — silences its dev-mode warning. */
+  position: relative;
+}
+
+body {
+  background-color: rgb(var(--c-paper));
+  color: rgb(var(--c-ink));
+  /* `clip`, not `hidden` — `hidden` turns the body into a scroll container
+     and silently kills `position: sticky` for every descendant (the ID badge
+     on page one would scroll away instead of pinning). */
+  overflow-x: clip;
+  font-feature-settings: "ss01";
+}
+
+::selection {
+  background-color: #f5b841;
+  color: #211d19;
+}
+
+/* ---------------- highlighter marker marks ---------------- */
+/* Yellow highlighter tape is printed dark-on-yellow in both themes. */
+.mark-mustard,
+.mark-coral,
+.mark-teal,
+.mark-berry,
+.mark-sky {
+  position: relative;
+  display: inline-block;
+  z-index: 0;
+  padding: 0 0.06em;
+}
+.mark-mustard {
+  color: #211d19;
+}
+.mark-mustard::before {
+  content: "";
+  position: absolute;
+  inset: 0.12em -0.14em 0.04em -0.14em;
+  background: #f5b841;
+  z-index: -1;
+  transform: skew(-8deg) rotate(-0.8deg);
+  border-radius: 2px;
+}
+.mark-coral::before {
+  content: "";
+  position: absolute;
+  inset: 0.12em -0.14em 0.04em -0.14em;
+  background: rgba(228, 87, 46, 0.8);
+  z-index: -1;
+  transform: skew(-8deg) rotate(-0.8deg);
+  border-radius: 2px;
+}
+.mark-teal::before {
+  content: "";
+  position: absolute;
+  inset: 0.12em -0.14em 0.04em -0.14em;
+  background: rgba(14, 124, 123, 0.75);
+  z-index: -1;
+  transform: skew(-8deg) rotate(-0.8deg);
+  border-radius: 2px;
+}
+.mark-berry::before {
+  content: "";
+  position: absolute;
+  inset: 0.12em -0.14em 0.04em -0.14em;
+  background: rgba(194, 36, 96, 0.75);
+  z-index: -1;
+  transform: skew(-8deg) rotate(-0.8deg);
+  border-radius: 2px;
+}
+
+/* ---------------- paper grain (film over the whole page) ---------------- */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0.42;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='0.3'/%3E%3C/svg%3E");
+}
+/* multiply grain would swallow the dark page — lighten it instead */
+[data-theme="dark"] .grain-overlay {
+  opacity: 0.28;
+  mix-blend-mode: soft-light;
+}
+
+/* ---------------- paper textures ---------------- */
+.dot-grid {
+  background-image: radial-gradient(rgb(var(--c-ink) / 0.09) 1.2px, transparent 1.3px);
+  background-size: 24px 24px;
+}
+.dot-grid-faint {
+  background-image: radial-gradient(rgb(var(--c-ink) / 0.055) 1px, transparent 1.1px);
+  background-size: 20px 20px;
+}
+.lined-paper {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 30px,
+    rgba(77, 124, 254, 0.22) 30px,
+    rgba(77, 124, 254, 0.22) 31px
+  );
+}
+
+/* ---------------- die-cut skill stickers ---------------- */
+/* A stack of white drop-shadows traces the union of icon + label, giving the
+   sticker-graphic "kiss-cut" outline on any surface. */
+.sticker-cut {
+  /* One soft white halo reads as the die-cut edge without making the browser
+     rasterise nine chained filters on every sticker. */
+  --sticker-halo: drop-shadow(0 0 2.5px #fffdf7);
+  filter: var(--sticker-halo) drop-shadow(0 5px 4px rgba(33, 29, 25, 0.2));
+}
+.sticker-cut-lift {
+  filter: var(--sticker-halo) drop-shadow(0 14px 10px rgba(33, 29, 25, 0.28));
+}
+/* Own layer: the halo is rasterised once, then only moved by the magnet loop
+   instead of being recomputed on every pointer frame. */
+.sticker-surface {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* On short desktop viewports the pinned badge has to shrink with the
+   viewport so its footer never drops below the fold. */
+@media (min-width: 1024px) {
+  .id-rail {
+    width: min(100%, 340px, calc(100vh - 390px));
+  }
+}
+
+/* ---------------- cut-paper ransom headline ---------------- */
+/* Each glyph is its own paper scrap: chalk stock by default, occasionally
+   cut from colored paper (inline style), all individually tilted. The
+   pointer ruffle in CutoutHeadline.tsx rewrites transform/box-shadow, so
+   the transition lives here and only on these two paint-friendly props. */
+.cutout-tile {
+  display: inline-block;
+  padding: 0.03em 0.06em 0.05em;
+  margin: 0 0.012em;
+  box-shadow: 0 2px 0 rgba(33, 29, 25, 0.16), 0 6px 14px rgba(33, 29, 25, 0.1);
+  transition: transform 260ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    box-shadow 260ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  animation: tileFade 480ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+@keyframes tileFade {
+  from {
+    opacity: 0;
+    transform: translateY(10px) rotate(0deg);
+  }
+}
+
+/* ---------------- vinyl skill stickers ---------------- */
+/* A real kiss-cut vinyl sticker: white chip body, chunky label, a diagonal
+   gloss sheen, and a soft shadow so it lies ON the dark display board like
+   a sticker on a laptop lid. Only transform/opacity ever animate. */
+.vinyl-chip {
+  position: relative;
+  overflow: hidden;
+  background: #fffdf7;
+  border-radius: 18px;
+  padding: 14px 18px 12px;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35), 0 14px 26px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: box-shadow 260ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+/* diagonal vinyl gloss — decorative, never interactive */
+.vinyl-chip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0) 32%,
+    rgba(255, 255, 255, 0.55) 46%,
+    rgba(255, 255, 255, 0) 58%
+  );
+  opacity: 0.35;
+}
+/* picked up off the board */
+.vinyl-lift {
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35), 0 26px 44px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+/* light dot grid for the dark sticker board */
+.dot-grid-dark {
+  background-image: radial-gradient(
+    rgba(255, 253, 247, 0.07) 1.2px,
+    transparent 1.3px
+  );
+  background-size: 26px 26px;
+}
+
+/* ---------------- freedom wall: sticky-note replica ---------------- */
+/* An actual Post-it, not a colored div: adhesive band across the top,
+   paper grain, a tight contact shadow plus a soft ambient one, and a
+   faint curl at the bottom-right corner. The paper colour arrives as
+   an inline --note-paper so every stock (and free picker colour) works. */
+.sticky-note {
+  position: relative;
+  background-color: var(--note-paper, #f5b841);
+  border-radius: 3px;
+  /* contact shadow hugging the edges + ambient lift */
+  box-shadow:
+    0 1px 1px rgba(33, 29, 25, 0.28),
+    0 3px 6px rgba(33, 29, 25, 0.16),
+    0 12px 24px rgba(33, 29, 25, 0.14);
+}
+/* the glue band — the signature darker/matte strip across the top ~12% */
+.sticky-note::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 12%;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(
+    to bottom,
+    rgba(33, 29, 25, 0.12),
+    rgba(33, 29, 25, 0.05) 60%,
+    transparent
+  );
+}
+/* corner curl — a light fold illusion at the bottom-right */
+.sticky-note::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 26px;
+  height: 26px;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(
+    315deg,
+    rgba(33, 29, 25, 0.16) 0 46%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 54%
+  );
+  border-bottom-right-radius: 3px;
+}
+/* fine paper tooth over the stock color */
+.sticky-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.28'/%3E%3C/svg%3E");
+}
+/* picked up off the wall for rearranging */
+.sticky-lift {
+  box-shadow:
+    0 2px 2px rgba(33, 29, 25, 0.24),
+    0 8px 14px rgba(33, 29, 25, 0.2),
+    0 26px 44px rgba(33, 29, 25, 0.28);
+}
+/* fresh card placed down */
+@keyframes noteLand {
+  0% {
+    opacity: 0;
+    transform: scale(1.18) rotate(calc(var(--note-rot, 0deg) + 6deg));
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.97) rotate(var(--note-rot, 0deg));
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(var(--note-rot, 0deg));
+  }
+}
+.note-land {
+  animation: noteLand 520ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+/* cork board the notes live on */
+.cork-board {
+  background-color: rgb(var(--c-kraft));
+  background-image:
+    radial-gradient(rgba(33, 29, 25, 0.07) 1px, transparent 1.4px),
+    radial-gradient(rgba(33, 29, 25, 0.05) 1px, transparent 1.4px);
+  background-size: 13px 13px, 29px 29px;
+  background-position: 0 0, 7px 11px;
+}
+
+/* ---------------- hand-drawn squiggle link underline ---------------- */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: 102%;
+  bottom: -5px;
+  height: 7px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='7' viewBox='0 0 24 7'%3E%3Cpath d='M1 5 Q6 1 12 4 T23 3' fill='none' stroke='%23E4572E' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x;
+  background-size: 24px 7px;
+  transition: right 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.nav-link:hover::after,
+.nav-link.active::after {
+  right: -2px;
+}
+
+/* ---------------- thin scrollbar ---------------- */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: rgb(var(--c-kraft));
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--c-smoke) / 0.55);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #e4572e;
+}
+
+/* ---------------- theme pulse (View Transitions) ---------------- */
+/* ThemeSwitch clips the NEW snapshot into a circle growing from the button;
+   the old page stays put underneath until the circle covers the viewport. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* ---------------- micro-animations ---------------- */
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.anim-float { animation: floaty 3.2s ease-in-out infinite; display: inline-block; }
+
+@keyframes softPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+.anim-pulse { animation: softPulse 1.8s ease-in-out infinite; }
+.anim-pulse-soft { animation: softPulse 2.4s ease-in-out infinite; }
+
+@keyframes barGrow {
+  from { transform: scaleY(0.1); }
+  to { transform: scaleY(1); }
+}
+.anim-bar { animation: barGrow 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+
+@keyframes radarSweep {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.anim-radar { animation: radarSweep 3.4s linear infinite; transform-origin: 0 0; }
+
+@keyframes scanSweep {
+  0% { transform: translateY(18px); opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { transform: translateY(100px); opacity: 0; }
+}
+.anim-scanline { animation: scanSweep 2.8s ease-in-out infinite; }
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.anim-spin-slow { animation: spin-slow 16s linear infinite; }
+
+/* ---------------- paper-cut shards ---------------- */
+.shard-float {
+  /* Float and scatter are written together by the rAF loop. A CSS animation
+     here would outrank the inline transform and freeze the interaction. */
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
