@@ -158,7 +158,7 @@ export default function Hero() {
               initial={{ opacity: 0, x: 40 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.7, delay: 1.2 }}
-              className="absolute right-0 top-0 lg:right-[-2.5rem] lg:top-4 w-64 sm:w-72 rotate-[2.5deg] z-20"
+              className="absolute right-0 top-0 lg:right-[-4.5rem] lg:top-4 w-64 sm:w-72 rotate-[2.5deg] z-20"
             >
               <Receipt />
             </motion.div>
