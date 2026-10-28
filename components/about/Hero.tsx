@@ -125,14 +125,17 @@ export default function Hero() {
         className="pointer-events-none absolute -right-10 bottom-32 hidden h-36 w-44 rounded-[55%_45%_40%_60%/45%_55%_45%_55%] bg-sky/10 lg:block"
       />
 
-      <div className="relative z-10 mx-auto max-w-4xl lg:pr-[18rem]">
-        <motion.div style={{ y: copyY, opacity: copyOpacity }}>
+      <div className="relative z-10 mx-auto max-w-6xl">
+        <motion.div
+          style={{ y: copyY, opacity: copyOpacity }}
+          className="lg:grid lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start lg:gap-x-12"
+        >
           <motion.p
             variants={fadeUp}
             initial="hidden"
             animate="show"
             custom={0}
-            className="mb-8"
+            className="mb-8 lg:col-start-1 lg:row-start-1"
           >
             <Sticker color="#F5B841" textColor="#211D19" rotate={-1.5} className="px-4 py-2 text-[11px]">
               <span className="mr-2 inline-block h-2 w-2 rounded-full bg-ink align-middle" />
@@ -140,115 +143,115 @@ export default function Hero() {
             </Sticker>
           </motion.p>
 
+          {/* Receipt of interest — the only copy of it now. On lg it lives in
+              the right rail (in flow, so scrolling can't re-anchor it); below
+              lg it sits above the headline instead of on top of it. */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 1.1 }}
+            className="relative z-20 ml-auto mb-10 w-72 max-w-full rotate-[2.5deg] lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:mb-0 lg:ml-0 lg:mt-2 lg:w-full"
+          >
+            <Receipt />
+          </motion.div>
+
           <motion.div
             variants={fadeUp}
             initial="hidden"
             animate="show"
             custom={1}
             style={{ scale: headScale }}
+            className="lg:col-start-1 lg:row-start-2"
           >
-            <CutoutHeadline
-              lines={["REAL SYSTEMS.", "REAL USERS.", "BUILT TO LAST."]}
-              circleLine={1}
-              className="font-display text-[clamp(2.5rem,7vw,4.5rem)] leading-[1.16] tracking-tight text-ink"
-            />
-            {/* receipt of interest — scrap pinned right of the headline, outside the text flow */}
-            <motion.div
-              initial={{ opacity: 0, x: 40 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.7, delay: 1.2 }}
-              className="absolute right-0 top-0 lg:top-4 w-64 sm:w-72 rotate-[2.5deg] z-20"
-            >
-              <Receipt />
-            </motion.div>
-          </motion.div>
-
-          <motion.p
-            variants={fadeUp}
-            initial="hidden"
-            animate="show"
-            custom={4}
-            className="mt-8 max-w-xl text-lg leading-relaxed text-ink/75"
-          >
-            I&apos;m Piolo Mangilog — a software engineer working across{" "}
-            <span className="font-bold text-ink">mobile</span>,{" "}
-            <span className="font-bold text-ink">ML/computer vision</span>, and{" "}
-            <span className="font-bold text-ink">full-stack</span> development.
-            Cum Laude IT graduate shipping tools people rely on.
-          </motion.p>
-
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            animate="show"
-            custom={5}
-            className="mt-10 flex flex-wrap items-center gap-4"
-          >
-            <Link
-              href={ROUTES.work}
-              className="group inline-flex items-center gap-2 bg-coral-deep px-8 py-4 font-mono text-sm font-bold uppercase tracking-widest text-[#FFFDF7] shadow-sticker transition-all hover:-translate-y-1 hover:bg-[#A9371A] hover:shadow-[0_5px_0_rgba(33,29,25,0.85)]"
-            >
-              See my work
-              <ArrowUpRight
-                size={16}
-                aria-hidden="true"
-                className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            {/* container query keeps the cut-out lines inside whichever
+                column they get — no clipped tiles, no rail collisions */}
+            <div style={{ containerType: "inline-size" }}>
+              <CutoutHeadline
+                lines={["REAL SYSTEMS.", "REAL USERS.", "BUILT TO LAST."]}
+                circleLine={1}
+                className="font-display text-[clamp(2rem,9.4cqw,4.5rem)] leading-[1.16] tracking-tight text-ink"
               />
-            </Link>
-            <Link
-              href={ROUTES.contact}
-              className="inline-flex items-center gap-2 border-2 border-ink bg-chalk px-8 py-4 font-mono text-sm font-bold uppercase tracking-widest text-ink shadow-sticker transition-all hover:-translate-y-1 hover:bg-mustard hover:text-marker"
+            </div>
+            <p className="mt-4 hidden text-right font-hand text-xl text-ink/50 lg:block">
+              psst — wave your cursor through the paper ↑
+            </p>
+          </motion.div>
+
+          <div className="lg:col-start-1 lg:row-start-3">
+            <motion.p
+              variants={fadeUp}
+              initial="hidden"
+              animate="show"
+              custom={4}
+              className="mt-8 max-w-xl text-lg leading-relaxed text-ink/75"
             >
-              Get in touch
-            </Link>
-          </motion.div>
+              I&apos;m Piolo Mangilog — a software engineer working across{" "}
+              <span className="font-bold text-ink">mobile</span>,{" "}
+              <span className="font-bold text-ink">ML/computer vision</span>, and{" "}
+              <span className="font-bold text-ink">full-stack</span> development.
+              Cum Laude IT graduate shipping tools people rely on.
+            </motion.p>
 
-          {/* social proof — paper tags */}
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            animate="show"
-            custom={6}
-            className="mt-12 flex flex-wrap items-center gap-3"
-          >
-            <span className="inline-flex -rotate-1 items-center gap-2 border border-line bg-chalk px-4 py-2 text-sm text-ink/80 shadow-card-light">
-              <span className="flex text-mustard" aria-hidden="true">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} size={14} fill="currentColor" strokeWidth={0} aria-hidden="true" />
-                ))}
-              </span>
-              <span className="font-bold text-ink">
-                {profile.stats[0].value} shipped systems
-              </span>
-            </span>
-            <span className="inline-flex rotate-1 items-center gap-2 border border-line bg-chalk px-4 py-2 text-sm text-ink/80 shadow-card-light">
-              <span className="font-bold text-ink">{education.honor}</span>
-              <span className="text-ink/70">· {education.school.split("—")[0].trim()}</span>
-            </span>
-            <span className="inline-flex -rotate-[0.5deg] items-center gap-1.5 border border-line bg-chalk px-4 py-2 text-sm text-ink/80 shadow-card-light">
-              <MapPin size={14} className="text-coral" aria-hidden="true" /> {profile.location}
-            </span>
-          </motion.div>
-        </motion.div>
+            <motion.div
+              variants={fadeUp}
+              initial="hidden"
+              animate="show"
+              custom={5}
+              className="mt-10 flex flex-wrap items-center gap-4"
+            >
+              <Link
+                href={ROUTES.work}
+                className="group inline-flex items-center gap-2 bg-coral-deep px-8 py-4 font-mono text-sm font-bold uppercase tracking-widest text-[#FFFDF7] shadow-sticker transition-all hover:-translate-y-1 hover:bg-[#A9371A] hover:shadow-[0_5px_0_rgba(33,29,25,0.85)]"
+              >
+                See my work
+                <ArrowUpRight
+                  size={16}
+                  aria-hidden="true"
+                  className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                />
+              </Link>
+              <Link
+                href={ROUTES.contact}
+                className="inline-flex items-center gap-2 border-2 border-ink bg-chalk px-8 py-4 font-mono text-sm font-bold uppercase tracking-widest text-ink shadow-sticker transition-all hover:-translate-y-1 hover:bg-mustard hover:text-marker"
+              >
+                Get in touch
+              </Link>
+            </motion.div>
 
-        {/* collage scraps — the photo lives in the ID badge now */}
-        <motion.div
-          initial={{ opacity: 0, y: 20, rotate: 6 }}
-          animate={{ opacity: 1, y: 0, rotate: 0 }}
-          transition={{ duration: 0.7, delay: 0.9 }}
-          className="relative z-20 mt-16 w-64 sm:w-72"
-        >
-          <Receipt />
-          <p className="mt-4 -rotate-2 font-hand text-xl text-ink/55">
-            psst — wave your cursor through the paper ↑
-          </p>
+            {/* social proof — paper tags */}
+            <motion.div
+              variants={fadeUp}
+              initial="hidden"
+              animate="show"
+              custom={6}
+              className="mt-12 flex flex-wrap items-center gap-3"
+            >
+              <span className="inline-flex -rotate-1 items-center gap-2 border border-line bg-chalk px-4 py-2 text-sm text-ink/80 shadow-card-light">
+                <span className="flex text-mustard" aria-hidden="true">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star key={i} size={14} fill="currentColor" strokeWidth={0} aria-hidden="true" />
+                  ))}
+                </span>
+                <span className="font-bold text-ink">
+                  {profile.stats[0].value} shipped systems
+                </span>
+              </span>
+              <span className="inline-flex rotate-1 items-center gap-2 border border-line bg-chalk px-4 py-2 text-sm text-ink/80 shadow-card-light">
+                <span className="font-bold text-ink">{education.honor}</span>
+                <span className="text-ink/70">· {education.school.split("—")[0].trim()}</span>
+              </span>
+              <span className="inline-flex -rotate-[0.5deg] items-center gap-1.5 border border-line bg-chalk px-4 py-2 text-sm text-ink/80 shadow-card-light">
+                <MapPin size={14} className="text-coral" aria-hidden="true" /> {profile.location}
+              </span>
+            </motion.div>
+          </div>
         </motion.div>
 
         {/* the polaroid used to live here (top-right) but it overlapped the
             cut-out headline's last letter on lg screens — removed. */}
       </div>
 
-      {/* scroll cue — desktop only; on smaller screens the receipt scrap already signals the scroll */}
+      {/* scroll cue — desktop only */}
       <div className="pointer-events-none absolute bottom-5 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-1 lg:flex">
         <span className="font-hand text-xl text-ink/60">scroll — the paper cut portrait is next</span>
         <Doodle kind="arrow" className="h-8 w-7 rotate-[115deg] text-coral" strokeWidth={2.2} />
