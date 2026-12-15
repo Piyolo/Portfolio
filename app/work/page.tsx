@@ -5,7 +5,7 @@ import SideProjects from "@/components/work/SideProjects";
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Six shipped systems — a hometown food delivery marketplace, on-device ML for blind users, a government procurement platform and more — plus seven live side projects.",
+    "Seven shipped systems — a hometown food delivery marketplace, on-device ML for blind users, a government procurement platform and more — plus seven live side projects.",
 };
 
 export default function WorkPage() {

@@ -5,9 +5,9 @@ import WhatIDo from "./WhatIDo";
 describe("WhatIDo", () => {
   it("renders the three capability titles", () => {
     render(<WhatIDo />);
-    expect(screen.getByText("Mobile Apps")).toBeInTheDocument();
-    expect(screen.getByText("ML & Computer Vision")).toBeInTheDocument();
-    expect(screen.getByText("Full-Stack Systems")).toBeInTheDocument();
+    expect(screen.getByText("AI Workflows & Automation")).toBeInTheDocument();
+    expect(screen.getByText("Full-Stack & Desktop Systems")).toBeInTheDocument();
+    expect(screen.getByText("Mobile & Edge AI")).toBeInTheDocument();
   });
 
   it("numbers the capabilities", () => {
@@ -24,8 +24,8 @@ describe("WhatIDo", () => {
 
   it("lists two proof points per capability", () => {
     render(<WhatIDo />);
-    expect(screen.getByText("iSkolar — DOST Region VI scholars")).toBeInTheDocument();
-    expect(screen.getByText("BlindSpot — on-device object detection")).toBeInTheDocument();
-    expect(screen.getByText("Procurement system — DOST Aklan")).toBeInTheDocument();
+    expect(screen.getByText("MC - Supervisor — built via multi-agent workflows")).toBeInTheDocument();
+    expect(screen.getByText("IbajayEats & AccVote — web, API, deploy")).toBeInTheDocument();
+    expect(screen.getByText("BlindSpot & FRS DTR — on-device ML")).toBeInTheDocument();
   });
 });

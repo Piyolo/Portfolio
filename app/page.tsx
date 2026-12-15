@@ -7,7 +7,7 @@ import SkillsBoard from "@/components/skills/SkillsBoard";
 export const metadata: Metadata = {
   title: "What I do",
   description:
-    "Piolo V. Mangilog — software engineer working across mobile, machine learning and full-stack development. The non-professional side: skills, achievements, and the stickers.",
+    "Piolo V. Mangilog — AI-native software engineer working across agentic AI, automation and full-stack development. The non-professional side: skills, achievements, and the stickers.",
 };
 
 /** Landing page — the "What I do" band. No professional portrait or ID badge

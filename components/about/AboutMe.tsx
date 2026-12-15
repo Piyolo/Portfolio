@@ -7,7 +7,7 @@ import { GraduationCap, Target, MapPin, Mail } from "lucide-react";
 const facts = [
   { icon: MapPin, label: "Based in", value: profile.location, tape: "#E4572E" },
   { icon: GraduationCap, label: "Education", value: `${education.degree} — ${education.honor}`, tape: "#F5B841" },
-  { icon: Target, label: "Focus", value: "Mobile · ML/CV · Full-Stack", tape: "#0E7C7B" },
+  { icon: Target, label: "Focus", value: "Agentic AI · Automation · Full-Stack", tape: "#0E7C7B" },
   { icon: Mail, label: "Contact", value: profile.email, tape: "#C22460" },
 ];
 

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { motion, useTransform, type MotionValue } from "framer-motion";
 import { BrowserFrame, PhoneFrame, CustomerHomeMock, ScholarMock, BlindspotCameraMock, BlindspotSplashMock } from "../showcase/mocks";
-import { DtrAppMock } from "./arts";
+import { DtrAppMock, McSupervisorMock } from "./arts";
 import { Tape } from "../collage/CollageKit";
 import type { WorkSlug } from "@/lib/work";
 
@@ -34,6 +34,34 @@ export default function ProjectVisual({
   const frontX = useTransformSafe(p, (v) => (center - v) * (mobile ? 3 : 10));
   const frontRot = useTransformSafe(p, (v) => (center - v) * (mobile ? -1 : -2.5));
 
+  if (slug === "mc-supervisor") {
+    return (
+      <div className="relative flex h-full w-full items-center justify-center p-2">
+        <motion.div style={{ y: backY }} className="h-full w-[96%] max-w-3xl scale-[0.9] overflow-hidden border border-ink/15 shadow-[0_24px_60px_rgba(33,29,25,0.35)]">
+          <div className="flex h-full flex-col">
+            <div className="flex shrink-0 items-center gap-2 border-b border-[#2e3326] bg-[#0c0e09] px-3 py-2">
+              <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
+              <span className="ml-2 font-mono text-[9px] text-[#939c8f]">MC - Supervisor — Rust server control center</span>
+            </div>
+            <div className="min-h-0 flex-1">
+              <McSupervisorMock />
+            </div>
+          </div>
+        </motion.div>
+        <motion.div style={{ y: frontY, x: frontX, rotate: frontRot }} className="absolute bottom-2 right-1 w-36 sm:right-3 sm:w-44">
+          <div className="relative rotate-[-2deg] border border-ink/10 bg-chalk px-3 pb-3 pt-6 shadow-card">
+            <Tape color="#7C3AED" pattern="dots" rotate={7} className="-top-4 left-5" centered={false} />
+            <p className="font-mono text-[8px] uppercase tracking-widest text-ink/70">Inno Setup · Windows</p>
+            <p className="mt-0.5 text-sm font-extrabold text-[#6D28D9]">~9 MB installer</p>
+            <p className="font-mono text-[8px] text-ink/65">java runtime auto-validated</p>
+          </div>
+        </motion.div>
+      </div>
+    );
+  }
+
   if (slug === "ibajay-delivery") {
     return (
       <div className="relative flex h-full w-full items-center justify-center p-2">
@@ -59,7 +87,7 @@ export default function ProjectVisual({
         <motion.div style={{ y: backY }} className="h-full w-[94%] max-w-2xl scale-[0.96]">
           <BrowserFrame url="accvoting.onrender.com" fill>
             <div className="relative h-full">
-              <Image src="/showcase/voting-live.jpg" alt="School Voting System live site" fill sizes="700px" className="object-cover object-top" />
+              <Image src="/showcase/voting-live.jpg" alt="AccVote election system live site" fill sizes="700px" className="object-cover object-top" />
             </div>
           </BrowserFrame>
         </motion.div>

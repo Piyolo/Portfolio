@@ -62,32 +62,37 @@ A hidden honeypot field (`company`) silently discards bot submissions.
 
 ## Building & deploying
 
-The site is a **fully static export** — `npm run build` emits plain files to
-`out/`, no Node server required.
+Every page prerenders statically, but the Freedom Wall needs a Node server
+for `/api/wall`, so the site deploys to a Next.js host (Vercel) rather than
+a static file bucket.
 
-### Render (current hosting)
+### Vercel (current hosting)
 
-Render → your static site → Settings:
+Vercel auto-detects the framework — no `vercel.json` or build overrides
+needed. Set these environment variables (Production and Preview):
 
-- **Build Command:** `npm install && npm run build`
-- **Publish Directory:** `out`
+| Variable | Purpose |
+| --- | --- |
+| `DATABASE_URL` | Neon Postgres connection string (pooled) for the wall |
+| `WALL_IP_PEPPER` | Secret salt for hashing visitor IPs in the rate limiter |
+| `WALL_ADMIN_SECRET` | Key that unlocks card deletion in the wall admin UI |
+| `NEXT_PUBLIC_WEB3FORMS_KEY` | Optional — direct contact-form delivery |
 
-Static sites on Render don't spin down. Optionally add
-`NEXT_PUBLIC_WEB3FORMS_KEY` under Environment Variables.
+Rotate the wall secrets and the database password before making the repo
+public. `wall_cards` is created lazily on the first `/api/wall` request, so
+no manual migration is needed.
 
-### GitHub Pages (automatic)
+### Local production check
 
-`.github/workflows/deploy.yml` builds and deploys on every push to `bigger`
-or `main`. One-time setup: repo **Settings → Pages → Source: GitHub
-Actions**. The workflow sets `NEXT_BASE_PATH=/Portfolio` for the project-site
-sub-path automatically.
+```bash
+npm run build
+npm start
+```
 
-### Anywhere else
-
-The `out/` folder is plain HTML/JS/CSS — drop it on Netlify, Vercel, S3,
-Cloudflare Pages, or any web server.
+Do not set `NEXT_BASE_PATH` for root-domain hosting; it exists only for
+sub-path hosting such as a GitHub Pages project site.
 
 ## Debug helper
 
-Append `?seg=N` (0–5) to the URL to jump straight to a project in the pinned
+Append `?seg=N` (0–6) to the URL to jump straight to a project in the pinned
 work sequence — handy when tweaking a specific showcase scene.

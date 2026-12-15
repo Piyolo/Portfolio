@@ -93,9 +93,10 @@ export default function Contact() {
         <div className="grid gap-12 lg:grid-cols-12">
           <Reveal delay={0.05} className="lg:col-span-5">
             <p className="leading-relaxed text-ink/75">
-              I&apos;m looking for software engineering roles — happy to talk
-              about full-stack work, mobile development, or anything ML/CV
-              related. Reach out directly or send a message.
+              I&apos;m looking for AI automation, agentic engineering, or
+              full-stack roles — happy to talk about multi-agent workflows,
+              automation, or full-stack systems. Reach out directly or send a
+              message.
             </p>
             <div className="mt-9 space-y-4">
               {channels.map((c, i) => (

@@ -10,7 +10,7 @@ import IndexRail from "./IndexRail";
 import Spread from "./Spread";
 
 /**
- * The scrapbook: six full-height vertical spreads, one per project.
+ * The scrapbook: seven full-height vertical spreads, one per project.
  *
  * The page scrolls straight down — no pinning, no horizontal conveyor, no
  * scroll-jacking. A sticky index rail on the right keeps track of where you
@@ -56,7 +56,7 @@ export default function Scrapbook() {
       {/* header rail */}
       <div className="relative flex items-center justify-between px-6 pt-20 lg:px-10">
         <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.35em] text-ink/70">
-          The scrapbook — six builds, one by one
+          The scrapbook — seven builds, one by one
         </p>
         <span
           className="hidden font-hand text-xl text-ink/60 sm:inline"

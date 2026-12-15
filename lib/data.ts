@@ -3,7 +3,7 @@ export const profile = {
   photo: "/profile.jpg",
   maskedPhoto: "/profile-masked.jpg",
   firstName: "Piolo",
-  role: "Software Engineer — Mobile · ML · Full-Stack",
+  role: "AI-Native Software Engineer — Agentic Workflows · Automation · Full-Stack",
   location: "Ibajay, Aklan, Philippines",
   email: "piolovenusmangilog@gmail.com",
   phone: "+639566388760",
@@ -12,16 +12,16 @@ export const profile = {
   tagline:
     "I build software with a pulse — tools people actually use, on hardware they already own.",
   summary:
-    "Software engineer and Cum Laude BS Information Technology graduate building real systems end to end — most recently IbajayEats, a food delivery marketplace for my hometown (website, two mobile apps, and a real-time API in one month). I've shipped enterprise tools used by a government office, Android apps, and machine-learning-based assistive technology.",
+    "Cum Laude BS Information Technology graduate building systems end to end — from design and APIs to deployment. I work AI-native: multi-agent orchestration with OpenCode and Qoder, AI-assisted workflow automation, and APIs and webhooks wired into production. Recent deliveries include MC - Supervisor (Rust server control center), IbajayEats (hometown food delivery marketplace), AccVote (live online election system), DOST Aklan's government systems, and BlindSpot (on-device ML for blind users).",
   stats: [
-    { label: "Shipped systems", value: "6" },
+    { label: "Shipped systems", value: "7" },
     { label: "Standing", value: "Cum Laude" },
     { label: "Latest build", value: "IbajayEats" },
   ],
   currently: [
-    { label: "learning", value: "Rust + WebGPU" },
-    { label: "building", value: "IbajayEats v2 — live dispatch" },
-    { label: "playing with", value: "generative collage art" },
+    { label: "building", value: "MC - Supervisor (Rust server manager via Qoder)" },
+    { label: "automating", value: "AI & webhook workflows with n8n + LLMs" },
+    { label: "exploring", value: "multi-agent orchestration pipelines" },
   ],
 };
 
@@ -37,6 +37,8 @@ export const skillStickers: string[] = [
   "PostgreSQL",
   "Git",
   "OpenCode",
+  "Qoder",
+  "n8n",
   "TensorFlow Lite",
 ];
 
@@ -78,12 +80,26 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "mc-supervisor",
+    title: "MC - Supervisor",
+    tagline:
+      "A local-first Rust desktop control center for Minecraft servers — built end to end through multi-agent workflows in Qoder.",
+    period: "Nov 2026 — Present",
+    status: "Deployed",
+    stack: ["Rust", "egui", "Inno Setup", "Windows"],
+    bullets: [
+      "Local-first Rust desktop server control center, orchestrated and shipped through multi-agent workflows in Qoder.",
+      "Automated Java runtime detection and validation, so the right runtime is always in place before the server runs.",
+      "Playit.gg tunneling for public connections, distributed as a ~9 MB Inno Setup installer for Windows.",
+    ],
+  },
+  {
     slug: "ibajay-delivery",
     title: "IbajayEats — Food Delivery Platform",
     tagline:
       "A hometown food delivery marketplace for Ibajay, Aklan: marketing website, customer and vendor mobile apps, admin console, and a real-time API — built solo in one month.",
-    period: "Jul 2026 — Aug 2026",
-    status: "Live Beta",
+    period: "Aug 2026 — Nov 2026",
+    status: "Deployed",
     stack: ["Flutter", "FastAPI", "PostgreSQL", "React", "TypeScript", "WebSockets"],
     bullets: [
       "Shipped end-to-end in a one-month sprint: React + TypeScript website, two Flutter mobile apps (customer ordering, vendor store & menu management), and an admin console.",
@@ -155,9 +171,9 @@ export const projects: Project[] = [
   },
   {
     slug: "school-voting-system",
-    title: "School Voting System",
+    title: "AccVote — Online Election System",
     tagline:
-      "A secure online election platform for a paying school client — students vote once per position, admins run the election, results are public and live.",
+      "A capstone build for a paying school client — a secure online election platform where students vote once per position, admins run the election, and results are public and live.",
     period: "2026",
     status: "Deployed",
     stack: ["PHP", "PostgreSQL", "Vanilla JS", "Render", "Neon"],
@@ -303,33 +319,45 @@ export const capabilities: {
   key: string;
   num: string;
   title: string;
-  icon: "smartphone" | "scan" | "layers";
+  icon: "workflow" | "layers" | "smartphone";
   blurb: string;
   proof: string[];
 }[] = [
   {
-    key: "mobile",
+    key: "ai",
     num: "01",
-    title: "Mobile Apps",
-    icon: "smartphone",
-    blurb: "Cross-platform apps that reach real users — built, shipped, and still running.",
-    proof: ["iSkolar — DOST Region VI scholars", "IbajayEats customer + vendor apps"],
-  },
-  {
-    key: "ml",
-    num: "02",
-    title: "ML & Computer Vision",
-    icon: "scan",
-    blurb: "Models that run on the device, in the field, with no connection required.",
-    proof: ["BlindSpot — on-device object detection", "FRS DTR — facial attendance logging"],
+    title: "AI Workflows & Automation",
+    icon: "workflow",
+    blurb:
+      "Agents, APIs, and pipelines — multi-agent orchestration with OpenCode & Qoder, LLM API routing, and webhooks.",
+    proof: [
+      "MC - Supervisor — built via multi-agent workflows",
+      "n8n + LLM automation pipelines",
+    ],
   },
   {
     key: "fullstack",
-    num: "03",
-    title: "Full-Stack Systems",
+    num: "02",
+    title: "Full-Stack & Desktop Systems",
     icon: "layers",
-    blurb: "End to end — database, API, web client, and the deployment behind it.",
-    proof: ["IbajayEats API, admin console, deploy", "Procurement system — DOST Aklan"],
+    blurb:
+      "End to end — web and API platforms like IbajayEats & AccVote, plus native Rust desktop apps like MC - Supervisor.",
+    proof: [
+      "IbajayEats & AccVote — web, API, deploy",
+      "MC - Supervisor — Rust desktop control center",
+    ],
+  },
+  {
+    key: "mobile",
+    num: "03",
+    title: "Mobile & Edge AI",
+    icon: "smartphone",
+    blurb:
+      "Cross-platform Flutter apps like iSkolar, and on-device ML & computer vision like BlindSpot & FRS DTR.",
+    proof: [
+      "iSkolar — Flutter for DOST Region VI scholars",
+      "BlindSpot & FRS DTR — on-device ML",
+    ],
   },
 ];
 
@@ -396,8 +424,8 @@ export const contactChannels = [
 /** What he is actually looking for in a next role. */
 export const lookingFor = [
   {
-    title: "Full-stack or mobile roles",
-    detail: "Senior-ish scope, production code, someone who ships.",
+    title: "AI automation, agentic engineering, or full-stack roles",
+    detail: "High-ownership scope — building real workflows, APIs, and production systems.",
   },
   {
     title: "Product that reaches actual users",

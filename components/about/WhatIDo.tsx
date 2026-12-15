@@ -2,12 +2,12 @@ import { capabilities } from "@/lib/data";
 import Eyebrow from "../Eyebrow";
 import Reveal from "../Reveal";
 import { Doodle, TornEdge } from "../collage/CollageKit";
-import { Layers, ScanEye, Smartphone } from "lucide-react";
+import { Layers, Smartphone, Workflow } from "lucide-react";
 import PaperPortrait from "./PaperPortrait";
 
 const ICONS = {
+  workflow: Workflow,
   smartphone: Smartphone,
-  scan: ScanEye,
   layers: Layers,
 } as const;
 

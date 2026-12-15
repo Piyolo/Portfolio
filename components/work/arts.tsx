@@ -146,6 +146,111 @@ export function DtrAppMock() {
   );
 }
 
+/**
+ * Control-panel mock of MC - Supervisor — the Rust/egui desktop server
+ * manager. Dark console palette with the violet accent from the scrap.
+ */
+export function McSupervisorMock() {
+  const nav = [
+    { label: "Dashboard", active: true },
+    { label: "Servers" },
+    { label: "Tunnels" },
+    { label: "Settings" },
+  ];
+  const log = [
+    { t: "Java 21 runtime detected & validated", ok: true },
+    { t: "Starting survival-01 …", ok: true },
+    { t: "Playit.gg tunnel connected", ok: true },
+    { t: "Listening on 0.0.0.0:25565", ok: true },
+  ];
+  return (
+    <div className="flex h-full w-full select-none overflow-hidden bg-[#12140f] font-sans text-[#ecf1e8]">
+      {/* sidebar */}
+      <div className="flex w-[148px] shrink-0 flex-col border-r border-[#2e3326] bg-[#12140f] px-3 py-4">
+        <p className="text-[13px] font-extrabold tracking-tight">MC - Supervisor</p>
+        <p className="mt-0.5 text-[7.5px] leading-snug text-[#939c8f]">Local server<br />control center</p>
+        <div className="mt-5 space-y-1">
+          {nav.map((n) => (
+            <div
+              key={n.label}
+              className={`rounded-lg px-2.5 py-2 text-[9px] font-bold ${n.active ? "bg-[#21251b] text-white" : "text-[#939c8f]"}`}
+            >
+              {n.active && <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-[#8b5cf6]" />}
+              {n.label}
+            </div>
+          ))}
+        </div>
+        <p className="mt-auto text-[7.5px] text-[#939c8f]">Rust · egui · local-first</p>
+      </div>
+
+      {/* main */}
+      <div className="flex min-w-0 flex-1 flex-col">
+        {/* header */}
+        <div className="flex items-center justify-between border-b border-[#2e3326] px-4 py-2.5">
+          <p className="text-[13px] font-extrabold">Dashboard</p>
+          <div className="flex items-center gap-2">
+            <span className="rounded-full bg-[#22c55e]/15 px-2.5 py-1 text-[8px] font-bold text-[#86efac]">● Server online</span>
+            <span className="rounded-lg bg-[#1a1d16] px-2.5 py-1 text-[8px] font-bold text-[#939c8f]">Restart</span>
+          </div>
+        </div>
+
+        <div className="flex min-h-0 flex-1 gap-3 p-3">
+          <div className="flex min-w-0 flex-1 flex-col gap-3">
+            {/* stat cards */}
+            <div className="grid grid-cols-3 gap-2">
+              {[
+                { t: "Players", v: "3/20", dot: "#22c55e" },
+                { t: "RAM", v: "2.4 GB", dot: "#8b5cf6" },
+                { t: "Uptime", v: "6h 12m", dot: "#f59e0b" },
+              ].map((s) => (
+                <div key={s.t} className="rounded-xl border border-[#2e3326] bg-[#1a1d16] p-2.5">
+                  <p className="flex items-center gap-1.5 text-[7px] font-bold uppercase tracking-wider text-[#939c8f]">
+                    <span className="h-2 w-2 rounded-full" style={{ backgroundColor: s.dot }} /> {s.t}
+                  </p>
+                  <p className="mt-1 text-[20px] font-extrabold leading-none">{s.v}</p>
+                </div>
+              ))}
+            </div>
+            {/* console log */}
+            <div className="min-h-0 flex-1 rounded-xl border border-[#2e3326] bg-[#1a1d16] p-2.5">
+              <p className="mb-1.5 text-[7px] font-bold uppercase tracking-wider text-[#939c8f]">Server console</p>
+              <div className="space-y-1">
+                {log.map((l) => (
+                  <div key={l.t} className="flex items-center gap-2 rounded-lg bg-[#21251b] px-2.5 py-1.5 text-[8.5px]">
+                    <span className={`rounded-md px-1.5 py-0.5 text-[7px] font-bold ${l.ok ? "bg-[#22c55e]/15 text-[#86efac]" : "bg-[#ef4444]/15 text-[#fca5a5]"}`}>
+                      {l.ok ? "OK" : "!!"}
+                    </span>
+                    <span className="flex-1 font-mono text-[#ecf1e8]">{l.t}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* runtime + tunnel card */}
+          <div className="hidden w-[168px] shrink-0 flex-col gap-2 md:flex">
+            <div className="rounded-xl border border-[#2e3326] bg-[#1a1d16] p-2.5">
+              <p className="text-[7px] font-bold uppercase tracking-wider text-[#939c8f]">Java runtime</p>
+              <p className="mt-1 text-[10px] font-extrabold text-[#22c55e]">Java 21 · auto-detected</p>
+              <p className="font-mono text-[7px] text-[#939c8f]">path verified · validation passed</p>
+            </div>
+            <div className="rounded-xl border border-[#2e3326] bg-[#1a1d16] p-2.5">
+              <p className="text-[7px] font-bold uppercase tracking-wider text-[#939c8f]">Playit.gg tunnel</p>
+              <p className="mt-1 text-[10px] font-extrabold text-[#8b5cf6]">Connected ●</p>
+              <p className="font-mono text-[7px] text-[#939c8f]">survival-01.playit.gg:25565</p>
+            </div>
+            <div className="rounded-xl border border-[#2e3326] bg-[#1a1d16] p-2.5">
+              <p className="text-[7px] font-bold uppercase tracking-wider text-[#939c8f]">Distribution</p>
+              <p className="mt-1 text-[10px] font-extrabold">Inno Setup · ~9 MB</p>
+              <p className="font-mono text-[7px] text-[#939c8f]">one-click Windows install</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function BlindspotArt() {
   return (
     <svg viewBox="0 0 400 140" className="h-full w-full">

@@ -26,8 +26,8 @@ const fadeUp = {
 
 const RECEIPT: TypeLine[] = [
   { prompt: "$ whoami", output: "piolo v. mangilog" },
-  { prompt: "$ cat focus.txt", output: "mobile · ml/cv · full-stack" },
-  { prompt: "$ ls shipped/", output: "6 systems + 1 hometown" },
+  { prompt: "$ cat focus.txt", output: "agentic ai · automation · full-stack" },
+  { prompt: "$ ls shipped/", output: "7 systems shipped" },
 ];
 
 /** A typed "receipt of interest" — collage scrap in the hero. */
@@ -185,9 +185,9 @@ export default function Hero() {
               custom={4}
               className="mt-8 max-w-xl text-lg leading-relaxed text-ink/75"
             >
-              I&apos;m Piolo Mangilog — a software engineer working across{" "}
-              <span className="font-bold text-ink">mobile</span>,{" "}
-              <span className="font-bold text-ink">ML/computer vision</span>, and{" "}
+              I&apos;m Piolo Mangilog — an AI-native software engineer working across{" "}
+              <span className="font-bold text-ink">agentic AI</span>,{" "}
+              <span className="font-bold text-ink">automation</span>, and{" "}
               <span className="font-bold text-ink">full-stack</span> development.
               Cum Laude IT graduate shipping tools people rely on.
             </motion.p>

@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     template: "%s — Piolo V. Mangilog",
   },
   description:
-    "Portfolio of Piolo V. Mangilog — software engineer working across mobile, machine learning, and full-stack development. IbajayEats, BlindSpot, and systems built for real users.",
+    "Portfolio of Piolo V. Mangilog — AI-native software engineer working across agentic AI, automation, and full-stack development. MC - Supervisor, IbajayEats, and systems built for real users.",
   keywords: [
     "Piolo Mangilog",
     "software engineer",
@@ -73,7 +73,7 @@ export const metadata: Metadata = {
     type: "website",
     title: "Piolo V. Mangilog — Software Engineer",
     description:
-      "Software engineer working across mobile, ML/CV, and full-stack development. BlindSpot, iSkolar, and systems built for real users.",
+      "AI-native software engineer working across agentic AI, automation, and full-stack development. MC - Supervisor, IbajayEats, AccVote, and systems built for real users.",
     siteName: "Piolo V. Mangilog",
     images: [{ url: "/profile.jpg", width: 800, height: 800, alt: "Piolo V. Mangilog" }],
   },
@@ -81,7 +81,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Piolo V. Mangilog — Software Engineer",
     description:
-      "Software engineer working across mobile, ML/CV, and full-stack development.",
+      "AI-native software engineer working across agentic AI, automation, and full-stack development.",
     images: ["/profile.jpg"],
   },
   robots: { index: true, follow: true },

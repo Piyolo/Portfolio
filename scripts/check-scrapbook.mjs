@@ -32,7 +32,7 @@ const spreads = await page.evaluate(() =>
     top: Math.round(el.getBoundingClientRect().top + window.scrollY),
   })),
 );
-check(spreads.length === 6, "six spreads", `${spreads.length}`);
+check(spreads.length === 7, "seven spreads", `${spreads.length}`);
 
 const heights = spreads.map((s) => s.height);
 const minHeight = Math.min(...heights);
@@ -80,7 +80,7 @@ check(
 );
 
 // 5. the counter tracks the active spread
-const counter = await page.locator("aside[aria-label='Scrapbook index']").getByText(/\/ 06/).textContent();
+const counter = await page.locator("aside[aria-label='Scrapbook index']").getByText(/\/ 07/).textContent();
 console.log(`      counter now reads ${counter.trim()}`);
 
 // 6. the down arrow jumps to the next spread

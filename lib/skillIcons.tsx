@@ -35,6 +35,8 @@ import {
   Webhook,
   KeyRound,
   Cpu,
+  Bot,
+  Workflow,
   type LucideIcon,
 } from "lucide-react";
 
@@ -81,6 +83,8 @@ export const skillIcons: Record<string, IconType | LucideIcon> = {
   "Android Studio": SiAndroidstudio,
   Git: SiGit,
   GitHub: SiGithub,
+  Qoder: Bot,
+  n8n: Workflow,
   "VS Code": DiCode,
   "Visual Studio": DiVisualstudio,
   Anaconda: SiAnaconda,

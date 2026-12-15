@@ -27,6 +27,8 @@ const LOGO: Record<string, string> = {
   PostgreSQL: "/logos/postgresql.png",
   Git: "/logos/git.png",
   OpenCode: "/logos/opencode.png",
+  Qoder: "/logos/qoder.png",
+  n8n: "/logos/n8n.png",
   "TensorFlow Lite": "/logos/tensorflow.png",
 };
 

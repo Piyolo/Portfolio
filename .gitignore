@@ -13,3 +13,13 @@ manifests/verify
 
 # capture scratch — finalized webms are renamed out of it
 public/showcase/personal/.tmp/
+
+# vercel CLI link + local env
+.vercel
+.env*
+!.env.local.example
+
+# cloudflare pages (wrangler)
+.wrangler
+.dev.vars*
+!.dev.vars.example

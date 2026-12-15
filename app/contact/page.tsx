@@ -10,7 +10,7 @@ import LocationBand from "@/components/contact/LocationBand";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Get in touch with Piolo Mangilog — software engineer working across mobile, ML/CV and full-stack development. Based in Ibajay, Aklan, Philippines.",
+    "Get in touch with Piolo Mangilog — AI-native software engineer working across agentic AI, automation, and full-stack development. Based in Ibajay, Aklan, Philippines.",
 };
 
 export default function ContactPage() {

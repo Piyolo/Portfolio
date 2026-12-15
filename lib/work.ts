@@ -1,5 +1,6 @@
 /** Ordered showcase segments for the pinned scrapbook sequence. */
 export const workSlugs = [
+  "mc-supervisor",
   "ibajay-delivery",
   "blindspot",
   "procurement",
@@ -12,6 +13,7 @@ export type WorkSlug = (typeof workSlugs)[number];
 
 /** Accent color per project — drives the scene + UI highlights. */
 export const accentBySlug: Record<WorkSlug, string> = {
+  "mc-supervisor": "#7C3AED",
   "ibajay-delivery": "#F97316",
   blindspot: "#38618C",
   procurement: "#C22460",
@@ -35,6 +37,13 @@ export const scrapBySlug: Record<
     shortTitle: string;
   }
 > = {
+  "mc-supervisor": {
+    tape: "#7C3AED",
+    tilt: -1.5,
+    caption: "servers, minus the terminal",
+    note: "whole build orchestrated through multi-agent workflows",
+    shortTitle: "MC - Supervisor",
+  },
   "ibajay-delivery": {
     tape: "#F97316",
     tilt: -2,
@@ -75,6 +84,6 @@ export const scrapBySlug: Record<
     tilt: 1,
     caption: "one person, one vote",
     note: "race-condition-free since day one",
-    shortTitle: "Voting System",
+    shortTitle: "AccVote",
   },
 };

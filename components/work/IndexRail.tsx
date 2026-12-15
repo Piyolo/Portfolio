@@ -6,7 +6,7 @@ import { ArrowDown, ArrowUp } from "lucide-react";
 
 /**
  * The sticky index that rides the right edge of the scrapbook: a counter,
- * the six project names, and the up/down arrows that jump between spreads.
+ * the seven project names, and the up/down arrows that jump between spreads.
  */
 export default function IndexRail({
   slugs,
