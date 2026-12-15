@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ChevronRight, Download, FileText, X } from "lucide-react";
+import { ChevronRight, FileText, X } from "lucide-react";
+import ResumeDownloads from "./ResumeDownloads";
 
-export const RESUME_FILE = "/Piolo-Mangilog-Resume.pdf";
 const PANEL_ID = "resume-panel";
 
 /**
@@ -111,22 +111,11 @@ export default function ResumeTab() {
                   far — yours to keep.
                 </p>
 
-                <a
-                  href={RESUME_FILE}
-                  download="Piolo-Mangilog-Resume.pdf"
-                  className="group mt-4 flex w-full items-center justify-between gap-2 border-2 border-ink bg-coral px-4 py-3 font-mono text-xs font-bold uppercase tracking-wide text-marker shadow-sticker transition-all hover:-translate-y-0.5 hover:bg-mustard focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-chalk"
-                >
-                  Download résumé
-                  <Download
-                    size={15}
-                    aria-hidden="true"
-                    className="transition-transform group-hover:translate-y-0.5"
-                  />
-                </a>
+                <ResumeDownloads stack className="mt-4" />
 
                 <p className="mt-3 flex items-center gap-2 font-hand text-lg leading-none text-ink/55">
                   <FileText size={14} aria-hidden="true" />
-                  PDF — opens anywhere
+                  PDF — opens anywhere · DOCX — easy to edit
                 </p>
               </div>
             </motion.div>

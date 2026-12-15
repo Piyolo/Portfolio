@@ -38,22 +38,32 @@ for (const route of ROUTES) {
   await toggle.click();
   const panel = page.getByRole("dialog", { name: "Résumé download" });
   await panel.waitFor({ state: "visible", timeout: 2000 });
-  const link = panel.getByRole("link", { name: "Download résumé" });
+  const pdfLink = panel.getByRole("link", { name: "Download PDF" });
+  const docxLink = panel.getByRole("link", { name: "Download DOCX" });
   check(
     (await toggle.getAttribute("aria-expanded")) === "true",
     `${route} tab expands the panel`,
   );
   check(
-    (await link.getAttribute("download")) === "Piolo-Mangilog-Resume.pdf",
+    (await pdfLink.getAttribute("download")) === "Piolo-Mangilog-Resume.pdf",
     `${route} link downloads the PDF`,
   );
-
-  const response = await page.request.get(`${BASE}${await link.getAttribute("href")}`);
   check(
-    response.status() === 200 && (response.headers()["content-type"] ?? "").includes("pdf"),
-    `${route} résumé file is served`,
-    `${response.status()} ${response.headers()["content-type"]}`,
+    (await docxLink.getAttribute("download")) === "Piolo-Mangilog-Resume.docx",
+    `${route} link downloads the DOCX`,
   );
+
+  for (const [link, mime, label] of [
+    [pdfLink, "pdf", "PDF"],
+    [docxLink, "wordprocessingml", "DOCX"],
+  ]) {
+    const response = await page.request.get(`${BASE}${await link.getAttribute("href")}`);
+    check(
+      response.status() === 200 && (response.headers()["content-type"] ?? "").includes(mime),
+      `${route} résumé ${label} file is served`,
+      `${response.status()} ${response.headers()["content-type"]}`,
+    );
+  }
 
   await page.keyboard.press("Escape");
   await page.waitForTimeout(350);
@@ -64,6 +74,19 @@ for (const route of ROUTES) {
 }
 
 await page.goto(`${BASE}/contact/`, { waitUntil: "networkidle" });
+const topPdf = page.locator('main a[download="Piolo-Mangilog-Resume.pdf"]');
+const topDocx = page.locator('main a[download="Piolo-Mangilog-Resume.docx"]');
+check(
+  (await topPdf.isVisible()) && (await topDocx.isVisible()),
+  "contact page offers both résumé downloads",
+);
+const topBox = await topPdf.boundingBox();
+const headingBox = await page.getByRole("heading", { level: 1 }).boundingBox();
+check(
+  !!topBox && !!headingBox && topBox.y < headingBox.y,
+  "contact résumé downloads sit above the hero heading",
+  topBox && headingBox ? `downloads y ${topBox.y}, heading y ${headingBox.y}` : "missing",
+);
 await page.locator('button[aria-controls="resume-panel"]').click();
 const panel = page.getByRole("dialog", { name: "Résumé download" });
 const panelBox = await panel.boundingBox();

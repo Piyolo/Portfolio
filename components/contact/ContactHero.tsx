@@ -1,10 +1,11 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowUpRight, Mail } from "lucide-react";
+import { ArrowUpRight, FileText, Mail } from "lucide-react";
 import { profile } from "@/lib/data";
 import Reveal from "../Reveal";
 import Eyebrow from "../Eyebrow";
+import ResumeDownloads from "../ResumeDownloads";
 import { Doodle, Sticker, Tape, Pin } from "../collage/CollageKit";
 
 export default function ContactHero() {
@@ -19,6 +20,25 @@ export default function ContactHero() {
       />
 
       <div className="relative mx-auto max-w-7xl">
+        <Reveal>
+          <div className="mb-12 flex flex-col gap-4 border-2 border-ink bg-paper px-5 py-4 shadow-card sm:flex-row sm:items-center sm:justify-between sm:px-6">
+            <div className="flex items-center gap-3.5">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center border-2 border-ink bg-mustard text-marker shadow-sticker">
+                <FileText size={18} aria-hidden="true" />
+              </span>
+              <div>
+                <p className="font-mono text-[10px] font-bold uppercase tracking-[0.3em] text-ink/55">
+                  Résumé
+                </p>
+                <p className="font-display text-xl leading-tight text-ink">
+                  Take the whole story with you.
+                </p>
+              </div>
+            </div>
+            <ResumeDownloads className="shrink-0" />
+          </div>
+        </Reveal>
+
         <div className="grid items-center gap-16 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <Reveal>

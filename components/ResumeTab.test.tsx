@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import ResumeTab, { RESUME_FILE } from "./ResumeTab";
+import ResumeTab from "./ResumeTab";
+import { RESUME_DOCX, RESUME_PDF } from "@/lib/resume";
 
 describe("ResumeTab", () => {
   it("starts closed and exposes the toggle state", () => {
@@ -10,7 +11,7 @@ describe("ResumeTab", () => {
     expect(screen.queryByRole("dialog")).toBeNull();
   });
 
-  it("opens a panel with a direct download of the résumé", () => {
+  it("opens a panel with PDF and DOCX downloads of the résumé", () => {
     render(<ResumeTab />);
     const toggle = screen.getByRole("button", { name: /download résumé/i });
     fireEvent.click(toggle);
@@ -19,10 +20,16 @@ describe("ResumeTab", () => {
     const panel = screen.getByRole("dialog", { name: /résumé download/i });
     expect(panel).toBeInTheDocument();
 
-    const link = screen.getByRole("link", { name: /download résumé/i });
-    expect(link).toHaveAttribute("href", RESUME_FILE);
-    expect(link).toHaveAttribute("download", "Piolo-Mangilog-Resume.pdf");
-    expect(RESUME_FILE).toBe("/Piolo-Mangilog-Resume.pdf");
+    const pdf = screen.getByRole("link", { name: /download pdf/i });
+    expect(pdf).toHaveAttribute("href", RESUME_PDF);
+    expect(pdf).toHaveAttribute("download", "Piolo-Mangilog-Resume.pdf");
+
+    const docx = screen.getByRole("link", { name: /download docx/i });
+    expect(docx).toHaveAttribute("href", RESUME_DOCX);
+    expect(docx).toHaveAttribute("download", "Piolo-Mangilog-Resume.docx");
+
+    expect(RESUME_PDF).toBe("/Piolo-Mangilog-Resume.pdf");
+    expect(RESUME_DOCX).toBe("/Piolo-Mangilog-Resume.docx");
   });
 
   it("closes with Escape and moves focus back to the tab", () => {
