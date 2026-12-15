@@ -92,6 +92,8 @@ export const projects: Project[] = [
       "Automated Java runtime detection and validation, so the right runtime is always in place before the server runs.",
       "Playit.gg tunneling for public connections, distributed as a ~9 MB Inno Setup installer for Windows.",
     ],
+    demo: { label: "Visit website & installers", url: "https://mc-supervisor.piyo-dev.workers.dev/" },
+    demoNote: "Cloudflare-hosted project site — feature tour and Windows installer downloads.",
   },
   {
     slug: "ibajay-delivery",

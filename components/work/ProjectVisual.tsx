@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { motion, useTransform, type MotionValue } from "framer-motion";
 import { BrowserFrame, PhoneFrame, CustomerHomeMock, ScholarMock, BlindspotCameraMock, BlindspotSplashMock } from "../showcase/mocks";
-import { DtrAppMock, McSupervisorMock } from "./arts";
+import { DtrAppMock } from "./arts";
 import { Tape } from "../collage/CollageKit";
 import type { WorkSlug } from "@/lib/work";
 
@@ -37,18 +37,14 @@ export default function ProjectVisual({
   if (slug === "mc-supervisor") {
     return (
       <div className="relative flex h-full w-full items-center justify-center p-2">
-        <motion.div style={{ y: backY }} className="h-full w-[96%] max-w-3xl scale-[0.9] overflow-hidden border border-ink/15 shadow-[0_24px_60px_rgba(33,29,25,0.35)]">
-          <div className="flex h-full flex-col">
-            <div className="flex shrink-0 items-center gap-2 border-b border-[#2e3326] bg-[#0c0e09] px-3 py-2">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
-              <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
-              <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
-              <span className="ml-2 font-mono text-[9px] text-[#939c8f]">MC - Supervisor — Rust server control center</span>
-            </div>
-            <div className="min-h-0 flex-1">
-              <McSupervisorMock />
-            </div>
-          </div>
+        <motion.div style={{ y: backY }} className="relative h-full w-[96%] max-w-3xl">
+          <Image
+            src="/showcase/mc-supervisor-dashboard.png"
+            alt="MC - Supervisor server overview dashboard"
+            fill
+            sizes="(min-width: 1024px) 700px, 90vw"
+            className="object-contain"
+          />
         </motion.div>
         <motion.div style={{ y: frontY, x: frontX, rotate: frontRot }} className="absolute bottom-2 right-1 w-36 sm:right-3 sm:w-44">
           <div className="relative rotate-[-2deg] border border-ink/10 bg-chalk px-3 pb-3 pt-6 shadow-card">
